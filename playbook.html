@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACC MOTORCYCLES — Plan de Acción | MercadoLibre</title>
+<style>
+:root {
+  --navy:#0d1b2a; --navy-light:#1a2f45; --navy-card:#152234;
+  --accent:#ffd700; --green:#66bb6a; --yellow:#ffa726; --red:#ef5350;
+  --text:#e8edf2; --muted:#8fa3b8; --border:#1e3a5f;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--navy);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6;}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0a1628,#1a2f45,#0d2137);padding:56px 40px 44px;border-bottom:2px solid var(--accent);text-align:center;}
+.hero-tag{display:inline-block;background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.35);color:var(--accent);padding:4px 16px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;}
+.hero h1{font-size:34px;font-weight:700;color:#fff;margin-bottom:8px;}
+.hero h2{font-size:17px;font-weight:400;color:var(--muted);margin-bottom:24px;}
+.hero-meta{font-size:12px;color:var(--muted);}
+
+/* NAV */
+nav{background:var(--navy-light);border-bottom:1px solid var(--border);padding:0 32px;display:flex;overflow-x:auto;position:sticky;top:0;z-index:100;}
+nav a{color:var(--muted);text-decoration:none;padding:14px 18px;font-size:13px;font-weight:500;white-space:nowrap;border-bottom:2px solid transparent;transition:.2s;}
+nav a:hover{color:var(--text);border-bottom-color:var(--accent);}
+
+/* MAIN */
+main{max-width:1080px;margin:0 auto;padding:40px 28px;}
+section{margin-bottom:56px;}
+
+/* SECTION HEADER */
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:24px;}
+.sec-num{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;flex-shrink:0;}
+.sec-num.red{background:linear-gradient(135deg,#b71c1c,#c62828);}
+.sec-num.blue{background:linear-gradient(135deg,#1565c0,#1976d2);}
+.sec-num.purple{background:linear-gradient(135deg,#4a148c,#7b1fa2);}
+.sec-num.green{background:linear-gradient(135deg,#1b5e20,#388e3c);}
+.sec-num.gold{background:linear-gradient(135deg,#e65100,#f57c00);}
+.sec-title{font-size:22px;font-weight:700;color:#fff;}
+.sec-sub{font-size:13px;color:var(--muted);margin-top:2px;}
+
+/* DIVIDER */
+.div{height:1px;background:linear-gradient(to right,transparent,var(--border),transparent);margin:40px 0;}
+
+/* KPI GRID */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px;}
+.kpi{background:var(--navy-card);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center;}
+.kpi-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.kpi-val{font-size:26px;font-weight:700;}
+.kpi-val.r{color:#ef5350;} .kpi-val.y{color:#ffa726;} .kpi-val.g{color:#66bb6a;}
+.kpi-sub{font-size:11px;color:var(--muted);margin-top:3px;}
+
+/* ALERT & RULE BOXES */
+.alert{background:rgba(244,67,54,.08);border:1px solid rgba(244,67,54,.3);border-left:4px solid #f44336;border-radius:8px;padding:18px 22px;margin-bottom:20px;}
+.alert-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#ef5350;margin-bottom:6px;}
+.rule{background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.25);border-left:4px solid var(--accent);border-radius:8px;padding:18px 22px;margin-bottom:20px;}
+.rule-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-bottom:6px;}
+
+/* GOLDEN BOX */
+.golden{background:linear-gradient(135deg,rgba(255,215,0,.09),rgba(255,193,7,.04));border:1px solid rgba(255,215,0,.28);border-radius:14px;padding:28px;text-align:center;margin-bottom:24px;}
+.golden h3{font-size:19px;font-weight:700;color:var(--accent);margin-bottom:10px;}
+.golden p{font-size:14px;color:var(--text);max-width:580px;margin:0 auto 14px;}
+.pills{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
+.pill{padding:5px 14px;border-radius:20px;font-size:11px;font-weight:600;}
+.pill.g{background:rgba(76,175,80,.18);color:#81c784;border:1px solid rgba(76,175,80,.3);}
+.pill.b{background:rgba(33,150,243,.18);color:#90caf9;border:1px solid rgba(33,150,243,.3);}
+.pill.r{background:rgba(244,67,54,.18);color:#ef9a9a;border:1px solid rgba(244,67,54,.3);}
+
+/* MECH CARDS */
+.mech-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:4px;}
+.mech{background:var(--navy-card);border:1px solid var(--border);border-radius:10px;padding:20px;}
+.mech.gold{border-color:rgba(255,215,0,.35);}
+.mech-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.mech-lbl.b{color:#64b5f6;} .mech-lbl.g{color:var(--accent);}
+.mech-name{font-size:14px;font-weight:600;color:#fff;margin-bottom:6px;}
+.mech p{font-size:12px;color:var(--muted);}
+.mpill{display:inline-block;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:2px 8px;font-size:11px;font-family:monospace;color:var(--accent);margin-top:8px;}
+
+/* PHASE */
+.phase{margin-bottom:20px;}
+.phase-head{display:flex;align-items:center;gap:10px;padding:13px 18px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-bottom:none;border-radius:8px 8px 0 0;}
+.phase-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.phase-dot.b{background:#42a5f5;} .phase-dot.o{background:#ffa726;} .phase-dot.p{background:#ce93d8;} .phase-dot.g{background:#81c784;}
+.phase-title{font-size:13px;font-weight:700;color:#fff;}
+.phase-days{font-size:11px;color:var(--muted);margin-left:auto;}
+.phase-body{border:1px solid var(--border);border-radius:0 0 8px 8px;overflow:hidden;}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;}
+thead th{background:rgba(255,255,255,.04);padding:9px 13px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);border-bottom:1px solid var(--border);}
+tbody td{padding:12px 13px;border-bottom:1px solid rgba(255,255,255,.04);font-size:13px;vertical-align:top;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover td{background:rgba(255,255,255,.02);}
+td strong{color:#fff;}
+td .sub{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5;}
+
+/* SEMAPHORE */
+.sem{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:18px;}
+.sem-item{border-radius:8px;padding:14px;border:1px solid;}
+.sem-item.g{background:rgba(76,175,80,.1);border-color:rgba(76,175,80,.3);}
+.sem-item.y{background:rgba(255,152,0,.1);border-color:rgba(255,152,0,.3);}
+.sem-item.r{background:rgba(244,67,54,.1);border-color:rgba(244,67,54,.3);}
+.sem-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+.sem-item.g .sem-lbl{color:#81c784;} .sem-item.y .sem-lbl{color:#ffb74d;} .sem-item.r .sem-lbl{color:#ef9a9a;}
+.sem-metric{font-size:14px;font-weight:600;color:#fff;margin-bottom:3px;}
+.sem-desc{font-size:11px;color:var(--muted);}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:10px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
+.badge.ca{background:rgba(21,101,192,.2);color:#64b5f6;border:1px solid rgba(21,101,192,.4);}
+.badge.sd{background:rgba(230,81,0,.2);color:#ffb74d;border:1px solid rgba(230,81,0,.4);}
+.badge.pay{background:rgba(106,27,154,.2);color:#ce93d8;border:1px solid rgba(106,27,154,.4);}
+.badge.ana{background:rgba(0,105,92,.2);color:#80cbc4;border:1px solid rgba(0,105,92,.4);}
+.badge.mkt{background:rgba(46,125,50,.2);color:#a5d6a7;border:1px solid rgba(46,125,50,.4);}
+.badge.rev{background:rgba(26,35,126,.2);color:#9fa8da;border:1px solid rgba(26,35,126,.4);}
+
+/* CANAL GRID */
+.canal-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.canal-card{background:var(--navy-card);border-radius:12px;overflow:hidden;}
+.canal-head{padding:14px 18px;}
+.canal-head.ca{background:rgba(21,101,192,.2);border-bottom:2px solid #1565c0;}
+.canal-head.sd{background:rgba(230,81,0,.2);border-bottom:2px solid #e65100;}
+.canal-htitle{font-size:15px;font-weight:700;color:#fff;}
+.canal-hsub{font-size:11px;color:var(--muted);margin-top:2px;}
+.canal-body{padding:4px 0;}
+.act-item{display:flex;gap:10px;padding:13px 18px;border-bottom:1px solid rgba(255,255,255,.04);}
+.act-item:last-child{border-bottom:none;}
+.act-num{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:2px;}
+.act-num.ca{background:rgba(21,101,192,.3);color:#64b5f6;}
+.act-num.sd{background:rgba(230,81,0,.3);color:#ffb74d;}
+.act-h{font-size:13px;font-weight:600;color:#fff;margin-bottom:3px;}
+.act-p{font-size:11px;color:var(--muted);line-height:1.5;}
+
+/* PRIORITY TABLE */
+.pri-row{display:grid;grid-template-columns:40px 1fr auto auto;align-items:center;gap:14px;padding:13px 18px;border-bottom:1px solid rgba(255,255,255,.04);}
+.pri-row:last-child{border-bottom:none;}
+.pri-row.head{background:rgba(255,255,255,.02);padding:9px 18px;}
+.pri-n{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:rgba(255,255,255,.06);color:var(--accent);}
+.pri-h{font-size:13px;font-weight:600;color:#fff;}
+.pri-sub{font-size:11px;color:var(--muted);}
+.bar{width:70px;height:5px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:3px;}
+.bar-fill.h{background:#66bb6a;width:100%;}
+.bar-fill.m{background:#ffa726;width:60%;}
+
+/* STRUCTURAL */
+.str-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;}
+.str-card{background:var(--navy-card);border:1px solid var(--border);border-radius:10px;padding:18px;}
+.str-urg{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.str-h{font-size:14px;font-weight:600;color:#fff;margin-bottom:6px;}
+.str-p{font-size:12px;color:var(--muted);}
+.str-tags{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;}
+
+footer{background:var(--navy-light);border-top:1px solid var(--border);padding:28px 40px;text-align:center;font-size:12px;color:var(--muted);}
+footer a{color:#64b5f6;text-decoration:none;}
+
+@media(max-width:700px){
+  .mech-grid,.canal-grid{grid-template-columns:1fr;}
+  .hero{padding:36px 16px 28px;} .hero h1{font-size:24px;}
+  main{padding:24px 14px;} nav{padding:0 12px;}
+  .pri-row{grid-template-columns:32px 1fr;}
+  .pri-row .bar,.pri-row>div:nth-child(3){display:none;}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-tag">MercadoLibre Argentina · Vehicle Parts &amp; Accessories</div>
+  <h1>ACC MOTORCYCLES — Plan de Acción</h1>
+  <h2>Playbook semanal y mensual para revertir el déficit vs Forecast y vs Plan</h2>
+  <div class="hero-meta">Análisis W16–W31 · Julio 2026 · Presentación interna</div>
+</header>
+
+<nav>
+  <a href="#situacion">Situación</a>
+  <a href="#regla">Regla de oro</a>
+  <a href="#semanal">Playbook Semanal</a>
+  <a href="#mensual">Playbook Mensual</a>
+  <a href="#canales">CA vs SD</a>
+  <a href="#estructural">Estructural</a>
+  <a href="#prioridades">Prioridades</a>
+</nav>
+
+<main>
+
+<!-- ── SITUACIÓN ── -->
+<section id="situacion">
+  <div class="sec-head">
+    <div class="sec-num red">!</div>
+    <div><div class="sec-title">Situación actual · Julio 2026</div><div class="sec-sub">ACC MOTORCYCLES bajo forecast en 11 de las últimas 14 semanas, brecha vs Plan acelerándose</div></div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lbl">TGMV julio MTD</div><div class="kpi-val y">17,7 Bi</div><div class="kpi-sub">ARS · 14,2% SoW</div></div>
+    <div class="kpi"><div class="kpi-lbl">vs Forecast</div><div class="kpi-val r">−6,7%</div><div class="kpi-sub">Julio 2026</div></div>
+    <div class="kpi"><div class="kpi-lbl">vs Plan</div><div class="kpi-val r">−20%</div><div class="kpi-sub">Brecha acelerándose</div></div>
+    <div class="kpi"><div class="kpi-lbl">YoY deflactado</div><div class="kpi-val r">−10%</div><div class="kpi-sub">Caída en volumen real</div></div>
+    <div class="kpi"><div class="kpi-lbl">Semanas buenas</div><div class="kpi-val y">3 / 14</div><div class="kpi-sub">W21 · W25 · W28</div></div>
+    <div class="kpi"><div class="kpi-lbl">YoY nominal</div><div class="kpi-val g">+21%</div><div class="kpi-sub">Inflación — no es crecimiento real</div></div>
+  </div>
+
+  <div class="alert">
+    <div class="alert-title">⚠ Riesgo crítico — SD Replacement Parts en caída libre</div>
+    <p style="font-size:13px;">SD es el único canal positivo en Parts. Tendencia: <strong>+11,7% (W21) → +6,2% (W25) → −1,3% (W28)</strong>. Si SD entra en negativo sostenido, Parts pierde su único driver y arrastra todo el cluster a −10% vs Forecast incluso cuando Accessories y Helmets funcionen bien.</p>
+  </div>
+
+  <div class="alert" style="border-left-color:#ffa726;background:rgba(255,152,0,.07);border-color:rgba(255,152,0,.3);">
+    <div class="alert-title" style="color:#ffa726;">📊 El gap vs Plan es estructural, no cíclico</div>
+    <p style="font-size:13px;">vs Plan pasó de <strong>−7% en Q1 → −9% en Q2 → −20% en julio</strong>. Las semanas buenas (W21 +1,1%, W25 +2,8%, W28 +1,3%) no alcanzan para cerrar el Plan. Para meses positivos se necesitan semanas consistentemente en <strong>+5% o más</strong> vs Forecast, no apenas positivas.</p>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- ── REGLA DE ORO ── -->
+<section id="regla">
+  <div class="sec-head">
+    <div class="sec-num gold">★</div>
+    <div><div class="sec-title">La regla de oro</div><div class="sec-sub">Qué determina que una semana sea buena o mala — sin excepción</div></div>
+  </div>
+
+  <div class="golden">
+    <h3>No existe semana buena sin Motorcycle Accessories positivo vs Forecast</h3>
+    <p>En las 3 semanas buenas, Accessories superó entre +3,3% y +11,5%. En las 11 semanas malas fue negativo o marginalmente positivo en todos los casos — sin excepción.</p>
+    <div class="pills">
+      <div class="pill g">★ Accessories — Factor decisivo / condición necesaria</div>
+      <div class="pill b">Helmets — Amplificador (refuerza pero no lidera)</div>
+      <div class="pill r">Replacement Parts — Lastre estructural (nunca lidera)</div>
+    </div>
+  </div>
+
+  <div class="mech-grid">
+    <div class="mech">
+      <div class="mech-lbl b">Mecanismo A — Financiamiento</div>
+      <div class="mech-name">W21 y W28 · Resultado: +1,1% / +1,2%</div>
+      <p>PSJ3x &gt;90% + Financing Coverage &gt;12% en Accessories activa compradores precio-sensibles. Costo: 0,28–0,33% TGMV. Geográficamente concentrado en CABA (riesgo de falso positivo).</p>
+      <div class="mpill">PSJ3x ≥90% · Fin. Cover. ≥12%</div>
+    </div>
+    <div class="mech gold">
+      <div class="mech-lbl g">Mecanismo B — Comercial ★ MÁS EFICIENTE</div>
+      <div class="mech-name">W25 · Resultado: +2,8% (mejor de los 3 al menor costo)</div>
+      <p>Prenegociadas &gt;13% + BPC Precios &gt;75%. Compradores orgánicos, ASP +8,7% LC. Costo: 0,13% TGMV (2–3x más barato que A). Activo en 7 de 8 regiones — resultado genuinamente nacional.</p>
+      <div class="mpill">Preneg. ≥13% · BPC ≥75%</div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- ── PLAYBOOK SEMANAL ── -->
+<section id="semanal">
+  <div class="sec-head">
+    <div class="sec-num blue">S</div>
+    <div><div class="sec-title">Playbook Semanal</div><div class="sec-sub">Qué hacer cada semana, en cada momento, para garantizar resultado positivo vs Forecast</div></div>
+  </div>
+
+  <!-- FASE 1 -->
+  <div class="phase">
+    <div class="phase-head"><div class="phase-dot b"></div><div class="phase-title">FASE 1 — Setup de semana</div><div class="phase-days">Lunes / Martes</div></div>
+    <div class="phase-body">
+      <table>
+        <thead><tr><th>#</th><th>Acción</th><th>Canal</th><th>Métrica objetivo</th></tr></thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--muted);font-size:11px;">S1</td>
+            <td><strong>Confirmar Promo Bancaria activa en Accessories</strong><div class="sub">Coordinar con el banco clave que la promo esté activa desde el lunes. Accessories tiene la mayor elasticidad al subsidio de cuotas del cluster (BPC Financing 75%). Sin promo activa desde el lunes, la ventana de impacto se reduce a 3 días.</div></td>
+            <td><span class="badge pay">Payments</span></td>
+            <td><div class="mpill">Promo Bancaria ≥13% Accessories</div></td>
+          </tr>
+          <tr>
+            <td style="color:var(--muted);font-size:11px;">S2</td>
+            <td><strong>Concentrar PSJ3x en Accessories — no distribuir en el cluster</strong><div class="sub">Parts no responde al financiamiento (buyer de taller paga con Account Money ~40–45% TGMV). Helmets responde a prenegociadas, no a cuotas. Distribuir PSJ uniformemente diluye el impacto. Redirigir 100% a Accessories.</div></td>
+            <td><span class="badge rev">Revenue</span></td>
+            <td><div class="mpill">PSJ3x ≥90% solo en Accessories</div></td>
+          </tr>
+          <tr>
+            <td style="color:var(--muted);font-size:11px;">S3</td>
+            <td><strong>Revisar estado de prenegociadas CA Helmets para la semana</strong><div class="sub">Si hay deals activos con top sellers CA Helmets → activar Mecanismo B (más eficiente). Si no hay prenegociadas listas → priorizar Mecanismo A (financiamiento). La decisión debe tomarse el lunes para definir qué palanca es la principal de la semana.</div></td>
+            <td><span class="badge ca">CA</span></td>
+            <td><div class="mpill">Preneg. ≥12% TGMV</div></td>
+          </tr>
+          <tr>
+            <td style="color:var(--muted);font-size:11px;">S4</td>
+            <td><strong>Verificar posicionamiento SD en Replacement Parts</strong><div class="sub">SD es el único canal positivo en Parts. Revisar que los top sellers SD tengan stock en las búsquedas de mayor volumen (por modelo/año de moto). Si hay gaps de catálogo o caída de stock, escalar a Seller Success para cobertura rápida. Este comprador necesita catálogo + precio, no cuotas.</div></td>
+            <td><span class="badge sd">SD</span></td>
+            <td><div class="mpill">SD Parts vs Fcst semana anterior</div></td>
+          </tr>
+          <tr>
+            <td style="color:var(--muted);font-size:11px;">S5</td>
+            <td><strong>Verificar BPC Precios general ≥75%</strong><div class="sub">Condición de fondo. BPC &lt;75% indica catálogo no competitivo para captura orgánica. En W25 (mejor semana) fue 77,7%. Si está por debajo, sin precio competitivo el resto de las palancas tiene menor tracción.</div></td>
+            <td><span class="badge ana">Analytics</span></td>
+            <td><div class="mpill">BPC Precios ≥75%</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FASE 2 -->
+  <div class="phase">
+    <div class="phase-head" style="background:rgba(21,101,192,.1);">
+      <div class="phase-dot o"></div>
+      <div class="phase-title">FASE 2 — Mid-week checkpoint &nbsp;<span style="color:#ffa726;font-size:11px;">⚡ EL MÁS CRÍTICO</span></div>
+      <div class="phase-days">Miércoles</div>
+    </div>
+    <div class="phase-body">
+      <div style="padding:18px;">
+        <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">El miércoles define si la semana va a cerrar bien o mal. Hay tiempo de accionar antes del jueves. Tres semáforos — si alguno está en rojo, actuar inmediatamente.</p>
+        <div class="sem">
+          <div class="sem-item g"><div class="sem-lbl">✅ EN TRACK</div><div class="sem-metric">CA Helmets ≥+20% vs Fcst</div><div class="sem-desc">Presente en las 3 semanas buenas (+27%, +62%, +52%). Señal más confiable disponible a mitad de semana.</div></div>
+          <div class="sem-item g"><div class="sem-lbl">✅ EN TRACK</div><div class="sem-metric">Accessories acum. L–X ≥0%</div><div class="sem-desc">Condición necesaria. Si es positivo al miércoles, la semana casi seguro cierra bien.</div></div>
+          <div class="sem-item y"><div class="sem-lbl">🟡 ALERTA</div><div class="sem-metric">SD Parts vs Fcst &lt;−5%</div><div class="sem-desc">Escalar a Seller Success. SD está en tendencia bajista y no puede entrar en negativo sostenido.</div></div>
+          <div class="sem-item r"><div class="sem-lbl">🔴 ACCIONAR YA</div><div class="sem-metric">Accessories negativo al X</div><div class="sem-desc">Reforzar PSJ3x + Promo Bancaria de inmediato. Sin Accessories positivo no hay semana buena — sin excepción.</div></div>
+        </div>
+        <table>
+          <thead><tr><th>#</th><th>Acción</th><th>Canal</th><th>Si está en rojo</th></tr></thead>
+          <tbody>
+            <tr>
+              <td style="color:var(--muted);font-size:11px;">S6</td>
+              <td><strong>Leer CA Helmets vs Forecast (early warning)</strong><div class="sub">Agregar al dashboard diario. CA tiene monopolio en Helmets por certificación IRAM. Es el indicador más adelantado y confiable de toda la semana.</div></td>
+              <td><span class="badge ana">Analytics</span></td>
+              <td style="font-size:11px;color:#ffb74d;">Escalar a CA para activar deal puntual con top sellers Helmets</td>
+            </tr>
+            <tr>
+              <td style="color:var(--muted);font-size:11px;">S7</td>
+              <td><strong>Revisar distribución geográfica acumulada L–X</strong><div class="sub">Si CABA representa más del 55% del TGMV, la semana puede ser positiva vs Forecast pero geográficamente concentrada (como W28). No indica recuperación real del cluster.</div></td>
+              <td><span class="badge mkt">Marketing</span></td>
+              <td style="font-size:11px;color:#ffb74d;">Activar push/display en Córdoba, Santa Fé, Mendoza</td>
+            </tr>
+            <tr>
+              <td style="color:var(--muted);font-size:11px;">S8</td>
+              <td><strong>Verificar SD Replacement Parts acumulado</strong><div class="sub">Si SD Parts está negativo al miércoles, escalar con urgencia. CA Parts es estructuralmente −22% a −30% todas las semanas — SD es la única variable que puede mejorar el resultado en Parts.</div></td>
+              <td><span class="badge sd">SD</span></td>
+              <td style="font-size:11px;color:#ef5350;">Contactar top 5 sellers SD de Parts — stock, precio, logística</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- FASE 3 -->
+  <div class="phase">
+    <div class="phase-head"><div class="phase-dot p"></div><div class="phase-title">FASE 3 — Cierre de semana</div><div class="phase-days">Jueves / Viernes</div></div>
+    <div class="phase-body">
+      <table>
+        <thead><tr><th>#</th><th>Acción</th><th>Canal</th><th>Métrica</th></tr></thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--muted);font-size:11px;">S9</td>
+            <td><strong>Evaluar cupones si el cluster sigue negativo al jueves</strong><div class="sub">Si al jueves el cluster está negativo vs Forecast, activar cupón con ROI ≥5x. Configuración validada — Accessories: 15% desc, mín $38k, tope $5.500 (ROI 6,9x). Helmets: 10%, mín $90k, tope $9k (ROI 10x). Parts: 10%, mín $45k, tope $4.500 (ROI 10x).</div></td>
+            <td><span class="badge rev">Revenue</span></td>
+            <td><div class="mpill">vs Fcst acumulado al jueves</div></td>
+          </tr>
+          <tr>
+            <td style="color:var(--muted);font-size:11px;">S10</td>
+            <td><strong>Revisar % New Buyers YoY pp</strong><div class="sub">Tendencia: −1,13pp (W21) → −1,28pp (W25) → −1,44pp (W28). Empeora cada semana. Si cae más de 0,2pp vs semana anterior, escalar a Marketing para activación de audiencias nuevas. La base de compradores se está erosionando.</div></td>
+            <td><span class="badge mkt">Marketing</span></td>
+            <td><div class="mpill">New Buyers YoY pp ≥ semana anterior</div></td>
+          </tr>
+          <tr>
+            <td style="color:var(--muted);font-size:11px;">S11</td>
+            <td><strong>Registrar resultado y mecanismo activado</strong><div class="sub">Documentar: ¿fue semana Tipo A o Tipo B? ¿Qué subcategoría lideró? ¿Cuál fue la inversión total? El historial de mecanismos construye la base para mejorar la predictibilidad semana a semana.</div></td>
+            <td><span class="badge ana">Analytics</span></td>
+            <td><div class="mpill">Log: mecanismo + subcategoría líder</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- ── PLAYBOOK MENSUAL ── -->
+<section id="mensual">
+  <div class="sec-head">
+    <div class="sec-num purple">M</div>
+    <div><div class="sec-title">Playbook Mensual</div><div class="sec-sub">Qué hacer para cerrar el gap vs Plan (−20% en julio, acelerándose desde Q1)</div></div>
+  </div>
+
+  <!-- INICIO DE MES -->
+  <div class="phase">
+    <div class="phase-head"><div class="phase-dot b"></div><div class="phase-title">INICIO DE MES — Setup mensual</div><div class="phase-days">Días 1 al 3</div></div>
+    <div class="phase-body">
+      <table>
+        <thead><tr><th>#</th><th>Acción</th><th>Canal</th><th>Métrica objetivo</th></tr></thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--muted);font-size:11px;">M1</td>
+            <td><strong>Auditar forecast CA Replacement Parts — ¿está sobreestimado?</strong><div class="sub">El gap CA Parts es −17% a −30% todas las semanas sin excepción. Es demasiado consistente para ser error de ejecución. El forecast puede tener supuestos de expansión de sellers o penetración de SKUs que nunca se materializaron. Un forecast inalcanzable genera desvíos automáticos y oculta el diagnóstico real.</div></td>
+            <td><span class="badge ca">CA</span></td>
+            <td><div class="mpill">Forecast CA Parts revisado vs realidad</div></td>
+          </tr>
+          <tr>
+            <td style="color:var(--muted);font-size:11px;">M2</td>
+            <td><strong>Cerrar prenegociadas con top 15 sellers CA Helmets desde día 1</strong><div class="sub">Las prenegociadas deben estar cerradas en los primeros días para impactar desde la semana 1. CA tiene monopolio estructural en Helmets por certificación IRAM. W25 (mejor semana, mejor ROI, más amplitud geográfica) tuvo Prenegociadas en 13,1% — es el mecanismo probado más eficiente.</div></td>
+            <td><span class="badge ca">CA</span></td>
+            <td><div class="mpill">Preneg. ≥12% TGMV desde semana 1</div></td>
+          </tr>
+          <tr>
+            <td style="color:var(--muted);font-size:11px;">M3</td>
+            <td><strong>Identificar y anticipar ventana de Promo Bancaria del mes</strong><div class="sub">W25 coincidió con una promo bancaria puntual no replicada. Identificar qué banco fue y cuándo es su próxima ventana (ciclo de quincena, promo mensual). Anticipar el acuerdo, no reaccionar. Ese banco + Accessories = mecanismo probado con el mejor resultado documentado.</div></td>
+            <td><span class="badge pay">Payments</span></td>
+            <td><div class="mpill">Ventana Promo Bancaria planificada</div></td>
+          </tr>
+          <tr>
+            <td style="color:var(--muted);font-size:11px;">M4</td>
+            <td><strong>Definir plan de cupones mensual con ROI ≥5x por subcategoría</strong><div class="sub">Distribuir por gap vs Forecast: Parts (mayor gap −10,4%) → Accessories (swing factor, −1,6%) → Helmets (alta eficiencia por ASP 117k). Configuración validada: Parts 40% del budget, Accessories 30%, Helmets 30%. Todos con ROI ≥6,9x en peor caso.</div></td>
+            <td><span class="badge rev">Revenue</span></td>
+            <td><div class="mpill">ROI ≥5x por subcategoría confirmado</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- QUINCENA -->
+  <div class="phase">
+    <div class="phase-head"><div class="phase-dot o"></div><div class="phase-title">QUINCENA — Seguimiento y corrección</div><div class="phase-days">Días 12 al 16</div></div>
+    <div class="phase-body">
+      <table>
+        <thead><tr><th>#</th><th>Acción</th><th>Canal</th><th>Métrica objetivo</th></tr></thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--muted);font-size:11px;">M5</td>
+            <td><strong>SD Parts — habilitación de sellers y catálogo long-tail</strong><div class="sub">SD cayó de +11,7% a +6,2% a −1,3% en las últimas semanas buenas. Acciones: (a) Auditar búsquedas sin resultado por modelo/año de moto. (b) Ofrecer FBM/FLEX a top sellers SD para mejorar Promise. (c) Recordar: este buyer no necesita financing, necesita catálogo completo y precio competitivo.</div></td>
+            <td><span class="badge sd">SD</span></td>
+            <td><div class="mpill">SD Parts vs Fcst ≥0%</div></td>
+          </tr>
+          <tr>
+            <td style="color:var(--muted);font-size:11px;">M6</td>
+            <td><strong>Revisar % New Buyers YoY pp vs mes anterior</strong><div class="sub">Si la tendencia empeoró, activar campaña de adquisición. Las semanas buenas dependen cada vez más de buyers existentes. Segmentar: (a) No-compradores con búsquedas en motociclismo. (b) Compradores de motos en Vehicles que nunca compraron en ACC MOTO (cross-sell natural).</div></td>
+            <td><span class="badge mkt">Marketing</span></td>
+            <td><div class="mpill">New Buyers YoY pp sin deterioro</div></td>
+          </tr>
+          <tr>
+            <td style="color:var(--muted);font-size:11px;">M7</td>
+            <td><strong>Activación geográfica en Córdoba, Santa Fé y Mendoza</strong><div class="sub">W25 fue la única semana con 7/8 regiones positivas — porque el mecanismo comercial (prenegociadas) se replica geográficamente de forma natural. El financiamiento bancario es inequitativo: el interior tiene menor penetración de tarjeta. Campañas de push/display segmentadas por provincia donde YoY deflactado &lt;0%.</div></td>
+            <td><span class="badge mkt">Marketing</span></td>
+            <td><div class="mpill">YoY deflact. Cba / SFe / Mza ≥0%</div></td>
+          </tr>
+          <tr>
+            <td style="color:var(--muted);font-size:11px;">M8</td>
+            <td><strong>Revisar ASP deflactado por subcategoría</strong><div class="sub">Julio: ASP deflactado −13% en ACC MOTOS. Si cae más, hay pérdida de mix (migración a tickets más bajos) o competitividad de precio deteriorada. El problema deja de ser solo de volumen y pasa a ser de valor por transacción. Identificar en qué subcategoría está el mayor deterioro.</div></td>
+            <td><span class="badge ana">Analytics</span></td>
+            <td><div class="mpill">ASP deflact. ≥−13% (baseline julio)</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CIERRE DE MES -->
+  <div class="phase">
+    <div class="phase-head"><div class="phase-dot g"></div><div class="phase-title">CIERRE DE MES — Últimos 3 días</div><div class="phase-days">Días 28–31</div></div>
+    <div class="phase-body">
+      <table>
+        <thead><tr><th>#</th><th>Acción</th><th>Canal</th><th>Métrica objetivo</th></tr></thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--muted);font-size:11px;">M9</td>
+            <td><strong>Evaluar palancas adicionales para cerrar gap mensual</strong><div class="sub">Si al día 28 el mes cierra negativo vs Forecast, activar cupones de cierre priorizando Helmets (mayor eficiencia por ASP 117k → ~15M TGMV por cada $1,5M invertidos) y Accessories (swing factor). Parts solo no cierra el gap — el buyer de taller no responde a urgencia de fin de mes.</div></td>
+            <td><span class="badge rev">Revenue</span></td>
+            <td><div class="mpill">vs Fcst mensual acumulado día 28</div></td>
+          </tr>
+          <tr>
+            <td style="color:var(--muted);font-size:11px;">M10</td>
+            <td><strong>Diagnóstico CA Parts seller-level — top 10 con mayor desvío</strong><div class="sub">Preguntas a responder: (a) ¿Hay gap de precio sistemático CA vs SD en los mismos SKUs? (b) ¿Algún seller CA está bajando su propio forecast? (c) ¿El buyer de Parts está migrando de CA a SD por precio? (d) ¿El forecast fue construido sobre supuestos de nuevos sellers que nunca llegaron?</div></td>
+            <td><span class="badge ca">CA</span></td>
+            <td><div class="mpill">Top 10 sellers CA Parts identificados</div></td>
+          </tr>
+          <tr>
+            <td style="color:var(--muted);font-size:11px;">M11</td>
+            <td><strong>Revisar FBM penetración y CVR mensual</strong><div class="sub">FBM creció +5,4pp YoY en julio (21,1%) — señal positiva de mejora logística, mantener tendencia. CVR flat (0% YoY) — si empieza a caer, el problema se convierte en funnel además de volumen. Son los dos indicadores de salud operativa del cluster.</div></td>
+            <td><span class="badge ana">Analytics</span></td>
+            <td><div class="mpill">FBM ≥22% · CVR YoY ≥0%</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- ── CA VS SD ── -->
+<section id="canales">
+  <div class="sec-head">
+    <div class="sec-num blue">C</div>
+    <div><div class="sec-title">Qué hacer por canal</div><div class="sec-sub">CA (Cartera Asesorada · alta llegada) vs SD (Seller Dev · Mar Abierto · baja llegada)</div></div>
+  </div>
+
+  <div class="canal-grid">
+    <div class="canal-card">
+      <div class="canal-head ca">
+        <div class="canal-htitle">CA — Cartera Asesorada</div>
+        <div class="canal-hsub">Alta llegada · Sellers gestionados · Alta marca · Monopolio en Helmets</div>
+      </div>
+      <div class="canal-body">
+        <div class="act-item">
+          <div class="act-num ca">1</div>
+          <div><div class="act-h">Helmets — prenegociadas semanales con top sellers</div><div class="act-p">CA tiene monopolio en Helmets por IRAM. Los deals de visibilidad + descuento logístico + volumen comprometido activan a los sellers de marca con el ASP más alto del cluster (117k ARS). En W25: CA Helmets +62% vs Fcst. Target: Prenegociadas ≥12% TGMV.</div><div class="mpill">CA Helmets vs Fcst ≥+25% como señal</div></div>
+        </div>
+        <div class="act-item">
+          <div class="act-num ca">2</div>
+          <div><div class="act-h">Parts — diagnóstico urgente seller-level</div><div class="act-p">Gap CA Parts −17% a −30% todas las semanas. Hipótesis: gap de precio CA vs SD en mismos SKUs + long-tail que CA no cubre. Sin diagnóstico seller-level no hay corrección posible. Es el problema estructural más urgente de CA en la categoría.</div><div class="mpill">Gap promedio CA Parts: −22%</div></div>
+        </div>
+        <div class="act-item">
+          <div class="act-num ca">3</div>
+          <div><div class="act-h">Accessories CA — potenciar la tendencia positiva</div><div class="act-p">CA Accessories pasó de −3,3% (W21) a +1,5% (W25) a +12,1% (W28). Tendencia positiva y acelerando. Identificar qué sellers CA de Accessories están creciendo y replicar sus prácticas en el resto de la cartera.</div><div class="mpill">CA Accessories W28: +12,1% vs Fcst</div></div>
+        </div>
+        <div class="act-item">
+          <div class="act-num ca">4</div>
+          <div><div class="act-h">Concentrar PSJ en Accessories, no en el cluster</div><div class="act-p">Distribuir PSJ uniformemente es ineficiente. Parts no absorbe el financiamiento. Helmets responde a deals comerciales. Todo el PSJ debe concentrarse en Accessories donde hay demanda elástica al precio.</div><div class="mpill">PSJ3x ≥90% exclusivo en Accessories</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="canal-card">
+      <div class="canal-head sd">
+        <div class="canal-htitle">SD — Seller Dev · Mar Abierto</div>
+        <div class="canal-hsub">Baja llegada · Alto volumen de sellers · Long-tail · Estructuralmente excluido de Helmets</div>
+      </div>
+      <div class="canal-body">
+        <div class="act-item">
+          <div class="act-num sd">1</div>
+          <div><div class="act-h">Parts — frenar la caída con urgencia máxima</div><div class="act-p">SD es el ÚNICO canal positivo en Parts. Pasó de +11,7% → +6,2% → −1,3%. Acciones: (a) Auditar catálogo por modelo/año de moto (long-tail que CA no cubre). (b) Ofrecer FBM/FLEX a top sellers para mejorar Promise. (c) Este buyer paga con Account Money — NO necesita cuotas, necesita catálogo y precio.</div><div class="mpill">SD Parts vs Fcst: objetivo &gt;0%</div></div>
+        </div>
+        <div class="act-item">
+          <div class="act-num sd">2</div>
+          <div><div class="act-h">Accessories SD — potenciar el canal más consistente</div><div class="act-p">SD Accessories fue +16,5% / +2,8% / +6,5% en las 3 semanas buenas — el canal más consistente de todo el cluster. Sin certificación obligatoria, el catálogo es amplio y el precio competitivo. Identificar y potenciar los top sellers SD de Accessories.</div><div class="mpill">SD Accessories: siempre positivo en semanas buenas</div></div>
+        </div>
+        <div class="act-item">
+          <div class="act-num sd">3</div>
+          <div><div class="act-h">Helmets — actualmente excluido por IRAM</div><div class="act-p">SD está estructuralmente excluido de Helmets. Resultado: SD Helmets −6% a −25% en semanas buenas. Para habilitarlo se requeriría facilitar la certificación IRAM a sellers SD. Evaluación de factibilidad a largo plazo — en el corto plazo, todo lo que se haga en Helmets pasa por CA.</div><div class="mpill">Evaluación IRAM SD: largo plazo</div></div>
+        </div>
+        <div class="act-item">
+          <div class="act-num sd">4</div>
+          <div><div class="act-h">No activar financing en Parts SD — palancas incorrectas</div><div class="act-p">El comprador de Parts (taller, mecánico informal) tiene el menor uso de tarjeta del cluster (37–42% TGMV). Account Money ~40–45%. El financiamiento no genera demanda incremental en este perfil. Cada peso de PSJ gastado en Parts SD es desperdiciado.</div><div class="mpill">CC Parts: 37–42% · Menor del cluster</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- ── ESTRUCTURAL ── -->
+<section id="estructural">
+  <div class="sec-head">
+    <div class="sec-num green">E</div>
+    <div><div class="sec-title">Accionables Estructurales</div><div class="sec-sub">1 a 3 meses · Remediación de causas raíz · Sin estas acciones, el playbook semanal/mensual solo administra el problema</div></div>
+  </div>
+  <div class="str-grid">
+    <div class="str-card" style="border-color:rgba(244,67,54,.3);">
+      <div class="str-urg" style="color:#ef5350;">🔴 MÁS URGENTE · 1–2 meses</div>
+      <div class="str-h">Reconstruir forecast CA Replacement Parts</div>
+      <p class="str-p">El gap −22% a −30% es demasiado consistente para ser error de ejecución. El forecast fue construido sobre supuestos de nuevos sellers o expansión de SKUs que nunca ocurrieron. Un forecast inalcanzable hace que el cluster nunca pueda verse verde, aunque el negocio real mejore.</p>
+      <div class="str-tags"><span class="badge ca">CA</span><span class="badge ana">Analytics</span></div>
+    </div>
+    <div class="str-card" style="border-color:rgba(255,152,0,.3);">
+      <div class="str-urg" style="color:#ffa726;">🟡 URGENTE · 1–3 meses</div>
+      <div class="str-h">Programa de adquisición de nuevos compradores</div>
+      <p class="str-p">% New Buyers YoY pp cae sistemáticamente: −1,13pp → −1,28pp → −1,44pp. Las semanas buenas dependen cada vez más de reactivar compradores existentes. Cross-sell desde compradores de motos en Vehicles (nunca compraron en ACC MOTO) + audiencias de navegación en motociclismo.</p>
+      <div class="str-tags"><span class="badge mkt">Marketing</span></div>
+    </div>
+    <div class="str-card" style="border-color:rgba(255,152,0,.3);">
+      <div class="str-urg" style="color:#ffa726;">🟡 URGENTE · 2–3 meses</div>
+      <div class="str-h">CBT Accessories como canal de primera compra</div>
+      <p class="str-p">CBT Accessories supera +85% vs Forecast en todas las semanas. No requiere certificación obligatoria. El buyer evalúa importación cuando el precio local no es competitivo. Evaluar si CBT puede funcionar como canal de adquisición que luego se retiene en el marketplace doméstico.</p>
+      <div class="str-tags"><span class="badge ca">CA</span><span class="badge ana">Analytics</span></div>
+    </div>
+    <div class="str-card">
+      <div class="str-urg" style="color:#66bb6a;">🟢 LARGO PLAZO · 3+ meses</div>
+      <div class="str-h">Factibilidad IRAM para SD en Helmets</div>
+      <p class="str-p">SD está estructuralmente excluido de Helmets por certificación IRAM. Habilitarlo abriría competencia de precio y catálogo en la subcategoría de mayor ASP del cluster (117k ARS). Evaluar costo regulatorio de facilitar IRAM a sellers SD vs impacto de diversificar el canal.</p>
+      <div class="str-tags"><span class="badge sd">SD</span><span class="badge ca">CA</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- ── PRIORIDADES ── -->
+<section id="prioridades">
+  <div class="sec-head">
+    <div class="sec-num red">P</div>
+    <div><div class="sec-title">Tabla de prioridades</div><div class="sec-sub">Qué hacer primero — ordenado por impacto esperado vs urgencia</div></div>
+  </div>
+  <div style="background:var(--navy-card);border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+    <div class="pri-row head">
+      <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;">#</div>
+      <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;">Acción</div>
+      <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;">Dueño</div>
+      <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;">Impacto</div>
+    </div>
+    <div class="pri-row"><div class="pri-n">1</div><div><div class="pri-h">Concentrar PSJ en Accessories + Promo Bancaria ≥13%</div><div class="pri-sub">Esta semana · Condición mínima para semana positiva · Mecanismo Tipo A</div></div><div><span class="badge pay">Payments</span></div><div><div class="bar"><div class="bar-fill h"></div></div></div></div>
+    <div class="pri-row"><div class="pri-n">2</div><div><div class="pri-h">CA Helmets vs Fcst en dashboard diario (early warning)</div><div class="pri-sub">Esta semana · Inmediato · Sin costo · Señal más confiable disponible</div></div><div><span class="badge ana">Analytics</span></div><div><div class="bar"><div class="bar-fill h"></div></div></div></div>
+    <div class="pri-row"><div class="pri-n">3</div><div><div class="pri-h">Prenegociadas CA Helmets ≥12% — replicar Mecanismo B (W25)</div><div class="pri-sub">2–3 semanas · Mejor ROI documentado · Amplitud geográfica real</div></div><div><span class="badge ca">CA</span></div><div><div class="bar"><div class="bar-fill h"></div></div></div></div>
+    <div class="pri-row"><div class="pri-n">4</div><div><div class="pri-h">SD enablement en Replacement Parts — frenar la caída</div><div class="pri-sub">3–4 semanas · SD es el único canal positivo en Parts · Urgente</div></div><div><span class="badge sd">SD</span></div><div><div class="bar"><div class="bar-fill h"></div></div></div></div>
+    <div class="pri-row"><div class="pri-n">5</div><div><div class="pri-h">Activación geográfica en Córdoba, Santa Fé, Mendoza</div><div class="pri-sub">2–3 semanas · Ampliar cobertura territorial del resultado</div></div><div><span class="badge mkt">Marketing</span></div><div><div class="bar"><div class="bar-fill m"></div></div></div></div>
+    <div class="pri-row"><div class="pri-n">6</div><div><div class="pri-h">Cupones de cierre de mes con ROI ≥5x</div><div class="pri-sub">Último 3 días del mes · Configuración validada por subcategoría</div></div><div><span class="badge rev">Revenue</span></div><div><div class="bar"><div class="bar-fill m"></div></div></div></div>
+    <div class="pri-row"><div class="pri-n">7</div><div><div class="pri-h">Diagnóstico CA Parts seller-level — causa raíz</div><div class="pri-sub">4–6 semanas · Fix estructural del mayor lastre del cluster</div></div><div><span class="badge ca">CA</span></div><div><div class="bar"><div class="bar-fill h"></div></div></div></div>
+    <div class="pri-row"><div class="pri-n">8</div><div><div class="pri-h">Reconstruir forecast CA Replacement Parts</div><div class="pri-sub">1–2 meses · Evitar desvíos automáticos por forecast inalcanzable</div></div><div><span class="badge ca">CA</span><span class="badge ana" style="margin-left:4px;">Analytics</span></div><div><div class="bar"><div class="bar-fill h"></div></div></div></div>
+    <div class="pri-row"><div class="pri-n">9</div><div><div class="pri-h">Programa de adquisición new buyers (cross-sell Vehicles)</div><div class="pri-sub">1–3 meses · Sostenibilidad de largo plazo · Base de demanda frágil</div></div><div><span class="badge mkt">Marketing</span></div><div><div class="bar"><div class="bar-fill m"></div></div></div></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p style="margin-bottom:6px;"><strong>ACC MOTORCYCLES — Plan de Acción</strong> · MercadoLibre Argentina · Julio 2026</p>
+  <p>Análisis de base: <a href="https://mauroarielgomez-sketch.github.io/acc-motorcycles-analysis/#situacion" target="_blank">ACC MOTORCYCLES Performance Analysis →</a></p>
+</footer>
+
+</body>
+</html>
